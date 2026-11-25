@@ -1,6 +1,5 @@
-*.env
-passwd
-*.key
+.venv/
 __pycache__/
-*.exe
-data/raw/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
