@@ -1,0 +1,3 @@
+Lignes avec MQ tous à zéro supprimées : 20815 -> 20815
+Lignes avec DHT11 à zéro supprimées : 20815 -> 20814
+Dernière minute incomplète supprimée : 20814 -> 20807
