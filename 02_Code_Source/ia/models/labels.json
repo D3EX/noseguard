@@ -1,0 +1,21 @@
+{
+  "classes": {
+    "0": "excellent",
+    "1": "bon",
+    "2": "acceptable",
+    "3": "deteriore"
+  },
+  "deteriore": 3,
+  "features": [
+    "mq2",
+    "mq3",
+    "mq4",
+    "mq5",
+    "mq135",
+    "mq136",
+    "mq137",
+    "mq138",
+    "temperature",
+    "humidity"
+  ]
+}

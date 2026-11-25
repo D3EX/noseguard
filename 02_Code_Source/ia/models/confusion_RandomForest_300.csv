@@ -1,0 +1,5 @@
+,pred_excellent,pred_bon,pred_acceptable,pred_deteriore
+vrai_excellent,2784,67,26,62
+vrai_bon,114,1970,184,0
+vrai_acceptable,0,89,1854,349
+vrai_deteriore,0,0,229,13079

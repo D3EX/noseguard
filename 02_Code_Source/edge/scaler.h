@@ -1,15 +1,17 @@
 #pragma once
+// Genere par 02_Code_Source/ia/train_models.py - StandardScaler (toutes les donnees)
+// Normalisation : x_norm = (x - SCALER_MEAN[i]) / SCALER_SCALE[i]
 const int N_FEATURES = 10;
 const char* FEATURE_NAMES[] = {"mq2", "mq3", "mq4", "mq5", "mq135", "mq136", "mq137", "mq138", "temperature", "humidity"};
 
 const float SCALER_MEAN[] = {
-  566.902705f, 373.153049f, 29.179140f, 1482.518882f,
-  143.013595f, 207.953104f, 595.629291f, 56.481530f,
-  31.799863f, 74.931530f,
+  572.194694f, 414.574134f, 41.063440f, 1536.925217f,
+  202.602441f, 260.024607f, 631.890421f, 79.774547f,
+  31.664060f, 76.562585f,
 };
 
 const float SCALER_SCALE[] = {
-  114.839066f, 137.223578f, 22.386400f, 196.667841f,
-  114.297165f, 85.210671f, 116.572415f, 38.411465f,
-  0.666187f, 8.494611f,
+  103.795227f, 143.454508f, 28.834630f, 215.056055f,
+  137.689063f, 115.515693f, 127.408357f, 52.630988f,
+  0.652364f, 8.214350f,
 };
