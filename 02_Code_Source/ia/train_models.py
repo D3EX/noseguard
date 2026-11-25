@@ -254,6 +254,9 @@ model_h_kb = (EDGE / "model.h").stat().st_size / 1024
 # Le modele exporte a vu ces mesures : elles servent a verifier que l'ESP32 donne
 # les MEMES predictions que le PC, pas a mesurer la generalisation (= validation croisee).
 idx = np.unique(np.linspace(0, len(df) - 1, NS_EDGE).round().astype(int))
+# Reference PC calculee comme sur l'ESP32 : float32, normalisation puis arbre
+x32 = ((X_raw[idx].astype(np.float32) - MEAN.astype(np.float32)) / SCALE.astype(np.float32))
+y_pc = edge.predict(x32)
 lines = ["// Genere par 02_Code_Source/ia/train_models.py - ne pas modifier a la main",
          "// Valeurs BRUTES : normaliser avec scaler.h avant clf.predict().",
          "// Usage : concordance PC / ESP32 (cible 100 %) et mesure de latence.",
@@ -263,12 +266,13 @@ lines = ["// Genere par 02_Code_Source/ia/train_models.py - ne pas modifier a la
          "const float X_TEST[TEST_NS][TEST_NF] PROGMEM = {"]
 lines += ["  {" + ", ".join(f"{v:.4f}f" for v in X_raw[i]) + "}," for i in idx]
 lines += ["};", "const uint8_t Y_TEST[TEST_NS] PROGMEM = {",
-          "  " + ", ".join(str(int(v)) for v in y[idx]), "};", ""]
+          "  " + ", ".join(str(int(v)) for v in y[idx]), "};",
+          "// Predictions du meme modele calculees sur PC (reference de concordance)",
+          "const uint8_t Y_PC[TEST_NS] PROGMEM = {",
+          "  " + ", ".join(str(int(v)) for v in y_pc), "};", ""]
 (EDGE / "test_data.h").write_text("\n".join(lines), encoding="utf-8")
 
-# Reference PC calculee comme sur l'ESP32 : float32, normalisation puis arbre
-x32 = ((X_raw[idx].astype(np.float32) - MEAN.astype(np.float32)) / SCALE.astype(np.float32))
-pd.DataFrame({"i": range(len(idx)), "y_true": y[idx], "y_pred_edge_pc": edge.predict(x32)}) \
+pd.DataFrame({"i": range(len(idx)), "y_true": y[idx], "y_pred_edge_pc": y_pc}) \
     .to_csv(OUT / "pc_pred_test_data.csv", index=False)
 
 res.loc[res.modele == edge_row.modele, "taille_source_ko"] = round(model_h_kb, 1)
