@@ -1,5 +1,18 @@
+# secrets
+*.env
+passwd
+*.key
+# binaries
+*.exe
+# python
 .venv/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+# os
 .DS_Store
+# data
+data/raw/
+# mosquitto runtime
+02_Code_Source/fog/mosquitto/data/
+02_Code_Source/fog/mosquitto/log/
