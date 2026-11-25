@@ -1,0 +1,6 @@
+*.env
+passwd
+*.key
+__pycache__/
+*.exe
+data/raw/
