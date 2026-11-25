@@ -1,0 +1,30 @@
+1795642528: mosquitto version 2.1.4 starting
+1795642528: Config loaded from /mosquitto/config/mosquitto.conf.
+1795642528: Bridge support available.
+1795642528: Persistence support available.
+1795642528: TLS support available.
+1795642528: TLS-PSK support available.
+1795642528: Websockets support available.
+1795642528: Opening ipv4 listen socket on port 1883.
+1795642528: Opening ipv6 listen socket on port 1883.
+1795642528: mosquitto version 2.1.4 running
+1795642777: New connection from 172.19.0.1:40176 on port 1883.
+1795642777: New client connected from 172.19.0.1:40176 as auto-67065D92-73A3-8455-213F-1C4E05CB6FFD (p4, c1, k60).
+1795642799: New connection from 172.19.0.1:35114 on port 1883.
+1795642799: New client connected from 172.19.0.1:35114 as auto-5CCDC361-810B-0AD0-B977-188DDAE44B66 (p4, c1, k60).
+1795642799: Client auto-5CCDC361-810B-0AD0-B977-188DDAE44B66 [172.19.0.1:35114] disconnected.
+1795643623: Client auto-67065D92-73A3-8455-213F-1C4E05CB6FFD [172.19.0.1:40176] disconnected.
+1795644120: mosquitto version 2.1.4 terminating
+1795644120: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1795644305: mosquitto version 2.1.4 starting
+1795644305: Config loaded from /mosquitto/config/mosquitto.conf.
+1795644305: Bridge support available.
+1795644305: Persistence support available.
+1795644305: TLS support available.
+1795644305: TLS-PSK support available.
+1795644305: Websockets support available.
+1795644305: Opening ipv4 listen socket on port 1883.
+1795644305: Opening ipv6 listen socket on port 1883.
+1795644305: mosquitto version 2.1.4 running
+1795645579: mosquitto version 2.1.4 terminating
+1795645579: Saving in-memory database to /mosquitto/data//mosquitto.db.
