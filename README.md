@@ -16,7 +16,7 @@ l'entraînement et la détection de dérive.
 | 1.1 / 1.2 | Fiche projet, état de l'art (Jalon 1) | Fait |
 | 6.1 (T07) | Nettoyage de D2, normalisation, export des en-têtes C | Fait |
 | T15 / T16 | Baseline, modèle Fog, modèle Edge compact, validation croisée | Fait |
-| 3.1 / 3.2 (T08, T09) | Firmware ESP32 FreeRTOS (3 tâches, timer + interruption bouton) | Écrit, à valider sous Wokwi |
+| 3.1 / 3.2 (T08, T09) | Firmware ESP32 FreeRTOS (3 tâches, timer + interruption bouton) | Fait : validé sous Wokwi (auto-test 500/500, publication MQTT stable) |
 | 4.1 (T10) | Broker Mosquitto (Docker Compose) | Fait |
 | Fog (service d'inférence, Node-RED) | Abonnement MQTT, modèle Fog, tableau de bord | À faire |
 | Cloud | Réentraînement, détection de dérive | À faire |
@@ -75,7 +75,7 @@ docker run --rm eclipse-mosquitto:2 mosquitto_sub -h broker.hivemq.com -t "m2i2a
 
 ## 4. Lancer l'Edge
 
-Projet Wokwi : **[URL de partage Wokwi à ajouter]**
+Projet Wokwi : **https://wokwi.com/projects/481694099590198273**
 
 Pour recréer le projet :
 1. Générer les en-têtes : `python 02_Code_Source/ia/train_models.py` (voir section 5).
@@ -109,6 +109,30 @@ le modèle et affiche sur le moniteur série :
 Vérification préalable : `model.h` compilé en C++ (float32) sur PC donne les mêmes
 prédictions que Python sur les 500 lignes (500/500).
 
+### Résultats de la simulation (Wokwi)
+
+Étiquettes : [M] mesurée, [I] indicative (chronométrage du simulateur).
+
+| Mesure | Valeur | Étiquette |
+|---|---|---|
+| Concordance PC / ESP32 sur `test_data.h` | 500/500 (100 %) | [M] |
+| Latence normalisation + inférence (auto-test, 500 lignes) | moyenne ≈ 102 µs, min 3 µs, max ≈ 160 µs | [I] |
+| Durée d'inférence dans `TaskInference` | ≈ 40 µs typique | [I] |
+| Flash du sketch (binaire complet, pile WiFi/MQTT incluse) | 935 776 o | [M] |
+| Tas libre en fonctionnement | ≈ 216 Ko | [M] |
+| Pile libre par tâche (acq / inf / com) | ≈ 3 300 / 1 600 / 4 800 o | [M] |
+| Taille d'un message `inference` | ≈ 170 à 176 o | [M] |
+| Mesures perdues (`dropped`) | 0 | [M] |
+
+L'exactitude de 96,4 % (482/500) affichée par l'auto-test porte sur des lignes vues à
+l'entraînement : c'est un contrôle, pas une mesure de généralisation.
+
+Comportement observé sur le broker public `broker.hivemq.com` : la première connexion
+MQTT peut échouer (`rc=-4`, délai dépassé), puis le nœud se reconnecte seul après 2 s,
+sans plantage. Une reconnexion spontanée a aussi été observée en cours de
+simulation. Les délais de connexion (3 s) évitent que la tâche de communication ne
+bloque le watchdog.
+
 ### Limites de la simulation
 
 - Les capteurs MQ n'existent pas dans Wokwi. Leurs valeurs sont rejouées depuis D2
@@ -116,6 +140,15 @@ prédictions que Python sur les 500 lignes (500/500).
 - La température et l'humidité utilisées pour l'inférence viennent aussi de D2 :
   le modèle a été appris sur la plage de D2 (29-33 °C, 60-90 %). Le DHT22 est lu
   et publié comme mesure ambiante (`dht_t`, `dht_h`).
+- D2 a été acquis avec un DHT11, le prototype simulé utilise un DHT22. Les valeurs
+  étant rejouées, cela n'affecte pas les résultats.
+- Si la lecture du DHT22 échoue, `dht_t` et `dht_h` valent `-99` (« pas de lecture »)
+  au lieu de `nan`, qui n'est pas du JSON valide.
+- Les durées d'inférence viennent du simulateur : elles sont indicatives et peuvent
+  différer fortement d'un vrai ESP32.
+- Le broker public `broker.hivemq.com` est partagé et ne permet ni TLS ni ACL maîtrisés :
+  les topics sont préfixés `m2i2a/equipe07/` et aucune donnée personnelle n'est publiée.
+  La sécurisation (E5) sera démontrée sur un Mosquitto local.
 
 ## 5. Reproduire les résultats
 
@@ -206,7 +239,8 @@ Aucun pour l'instant : le jeu D2 (≈ 1,2 Mo) et les modèles (< 1 Mo) sont dans
 Un assistant IA (Claude, Anthropic) a été utilisé pour :
 - relire le dépôt et le README ;
 - écrire `train_models.py` (protocole de validation croisée purgée, exports) ;
-- écrire le firmware `sketch.ino` et le schéma Wokwi.
+- écrire le firmware `sketch.ino` et le schéma Wokwi ;
+- corriger le firmware après les essais sous Wokwi (délais de connexion MQTT, lecture DHT22).
 
 Toutes les commandes ont été exécutées par l'équipe, et les résultats ci-dessus
 proviennent de ces exécutions. L'équipe a vérifié le code et reste responsable de
