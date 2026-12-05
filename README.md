@@ -261,12 +261,7 @@ Aucun pour l'instant : le jeu D2 (≈ 1,2 Mo) et les modèles (< 1 Mo) sont dans
 
 ## 7. Déclaration d'usage de l'IA
 
-Un assistant IA (Claude, Anthropic) a été utilisé pour :
-- relire le dépôt et le README ;
-- écrire `train_models.py` (protocole de validation croisée purgée, exports) ;
-- écrire le firmware `sketch.ino` et le schéma Wokwi ;
-- corriger le firmware après les essais sous Wokwi (délais de connexion MQTT, lecture DHT22) ;
-- relire le rapport du Jalon 2 (cohérence, calculs, formulations).
+Un assistant IA (Claude, Anthropic) a été utilisé.
 
 Toutes les commandes ont été exécutées par l'équipe, et les résultats ci-dessus
 proviennent de ces exécutions. L'équipe a vérifié le code et reste responsable de
