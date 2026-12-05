@@ -1,0 +1,46 @@
+=====================================================================
+NOSEGUARD - FICHE D'EQUIPE
+UMBB - Master 2 I2A - Systemes Embarques et IoT - Projet homework 2026-2027
+Encadrant : Dr. Djerbi
+=====================================================================
+
+1. IDENTIFICATION
+---------------------------------------------------------------------
+Nom de l'equipe        : OSMION
+Numero de l'equipe     : 07
+Titre du projet        : NoseGuard - Nez electronique AIoT Edge | Fog | Cloud
+                         pour estimer la fraicheur de la viande
+Voie choisie           : Recherche
+Materiel               : Simulation uniquement
+Simulateur / outils    : Wokwi, Docker (Mosquitto, Node-RED), Python, FastAPI
+Jeu de donnees         : D2 - e-nose based Beef Quality Classification
+                         Dataset (4 classes), Mendeley Data,
+                         DOI 10.17632/n8mc3nspfn.1 (CC BY 4.0)
+Projet Wokwi           : https://wokwi.com/projects/481707685617369089
+Depot GitHub           : https://github.com/D3EX/noseguard
+
+Chef de projet         : [Mendas Imadeddine homiroosdz@gmail.com]
+
+
+2. MEMBRES
+---------------------------------------------------------------------
+N | Nom et prenom        | Groupe | Matricule |
+--+----------------------+--------+-----------+------------------------
+1 | Mendas Imadeddine    | [04]    | [212231305114]
+2 | Dahmani Fares        | [04]    | [222231221519]       
+3 | Idjeri Lina          | [04]    | [222231215412]       
+4 | Oulebsir Katia       | [04]    | [222231482603]       
+5 | Medjber Hadil        | [04]    | [212231305114]      
+
+Pseudo GitHub / nom utilise dans les commits:
+- Mendas Imadeddine : [D3EX]
+- Dahmani Fares     : [fares dahmani]
+- Idjeri Lina       : [LiiiinA20]
+- Oulebsir Katia    : [OulbsrKatia]
+- Medjber Hadil     : [hadilmjbr]
+
+
+5. DECLARATION D'USAGE DES OUTILS D'IA GENERATIVE
+---------------------------------------------------------------------
+Outil utilise : Claude (Anthropic).
+
