@@ -9,29 +9,36 @@ température/humidité (jeu de données D2, Mendeley). L'inférence tourne sur u
 simulé (Edge), les résultats passent par MQTT vers le Fog, et le Cloud gère
 l'entraînement et la détection de dérive.
 
+> **NoseGuard est un prototype de recherche d'estimation de fraîcheur réalisé en
+> simulation. Ce n'est pas un instrument certifié de sécurité alimentaire.**
+
 ## État d'avancement
 
 | Tâche | Contenu | État |
 |---|---|---|
 | 1.1 / 1.2 | Fiche projet, état de l'art (Jalon 1) | Fait |
+| 2.1 / 2.2 / 2.3 | Exigences, architecture Edge-Fog-Cloud, outils (rapport Jalon 2, dossier `01_Rapport`) | Fait |
 | 6.1 (T07) | Nettoyage de D2, normalisation, export des en-têtes C | Fait |
 | T15 / T16 | Baseline, modèle Fog, modèle Edge compact, validation croisée | Fait |
 | 3.1 / 3.2 (T08, T09) | Firmware ESP32 FreeRTOS (3 tâches, timer + interruption bouton) | Fait : validé sous Wokwi (auto-test 500/500, publication MQTT stable) |
 | 4.1 (T10) | Broker Mosquitto (Docker Compose) | Fait |
-| Fog (service d'inférence, Node-RED) | Abonnement MQTT, modèle Fog, tableau de bord | À faire |
-| Cloud | Réentraînement, détection de dérive | À faire |
-| Étude comparative S1/S2/S3 | | À faire |
+| Fog (service d'inférence, Node-RED) | Abonnement MQTT, modèle Fog, tableau de bord | À faire (Jalon 3) |
+| Sécurité du broker (E5), base de données (E6) | Mots de passe, ACL, TLS, SQLite | À faire (Jalon 3) |
+| Cloud | API, réentraînement, détection de dérive | À faire (Jalon 3) |
+| Étude comparative S1/S2/S3 | Seul S3 fonctionne pour l'instant | À faire |
 
 ## Structure du dépôt
 
 ```
+00_Equipe/                                          fiche d'équipe, contributions, déclaration IA
+01_Rapport/                                         rapports (PDF)
 02_Code_Source/
   edge/   sketch.ino, diagram.json, libraries.txt   firmware Wokwi
           scaler.h, model.h, test_data.h            générés par train_models.py
   fog/    docker-compose.yml, mosquitto/config/     broker MQTT local
   ia/     train_models.py                           entraînement + exports
           models/                                   modèles, scores, matrices de confusion
-03_Simulation/                                      captures (moniteur série, mosquitto_sub)
+03_Simulation/                                      captures (moniteur série, mosquitto_sub), liens
 04_Donnees/
   brut/d2.csv                                       jeu D2 original
   preparation_d2.ipynb                              nettoyage
@@ -43,7 +50,7 @@ l'entraînement et la détection de dérive.
 ## 1. Prérequis
 
 - Python 3.10+ : `pip install -r requirements.txt` (pandas, scikit-learn, joblib,
-  matplotlib, micromlgen)
+  matplotlib, micromlgen ; voir le fichier pour la liste complète et les versions)
 - Docker Desktop (pour le Fog)
 - Un navigateur pour Wokwi (https://wokwi.com)
 
@@ -69,9 +76,18 @@ Pour observer les messages :
 docker run --rm eclipse-mosquitto:2 mosquitto_sub -h broker.hivemq.com -t "m2i2a/equipe07/#" -v
 ```
 
+**Liaison Edge → Fog (prévue pour le Jalon 3).** Le Mosquitto local n'est pas encore
+alimenté par le nœud Wokwi. Le service d'inférence du Fog s'abonnera au broker public
+`broker.hivemq.com` (option A de l'Annexe F.4), appliquera le modèle Fog, puis
+republiera les résultats sur le Mosquitto local. La sécurité (mots de passe, ACL,
+TLS) et les tests de coupure seront réalisés sur le Mosquitto local avec le nœud
+émulé en Python (option E de l'Annexe F.4), car un broker public ne peut pas être
+arrêté ni configuré.
+
 ## 3. Lancer le Cloud
 
-À venir (Jalon 3) : réentraînement à partir de `train_models.py` et détection de dérive.
+À venir (Jalon 3) : API FastAPI, réentraînement à partir de `train_models.py` et
+détection de dérive.
 
 ## 4. Lancer l'Edge
 
@@ -116,13 +132,18 @@ prédictions que Python sur les 500 lignes (500/500).
 | Mesure | Valeur | Étiquette |
 |---|---|---|
 | Concordance PC / ESP32 sur `test_data.h` | 500/500 (100 %) | [M] |
-| Latence normalisation + inférence (auto-test, 500 lignes) | moyenne ≈ 102 µs, min 3 µs, max ≈ 160 µs | [I] |
-| Durée d'inférence dans `TaskInference` | ≈ 40 µs typique | [I] |
+| Latence normalisation + inférence (auto-test, 500 lignes) | moyenne ≈ 102 µs, min 3 µs, max ≈ 163 µs | [I] |
+| Durée d'inférence seule dans `TaskInference` (`clf.predict()`) | 7 à 45 µs, ≈ 40 µs en général | [I] |
 | Flash du sketch (binaire complet, pile WiFi/MQTT incluse) | 935 776 o | [M] |
 | Tas libre en fonctionnement | ≈ 216 Ko | [M] |
 | Pile libre par tâche (acq / inf / com) | ≈ 3 300 / 1 600 / 4 800 o | [M] |
 | Taille d'un message `inference` | ≈ 170 à 176 o | [M] |
 | Mesures perdues (`dropped`) | 0 | [M] |
+
+La latence de l'auto-test (≈ 0,1 ms) inclut la normalisation, alors que la durée
+d'inférence seule est de l'ordre de 40 µs. Dans les deux cas, la cible de S3
+(décision locale sous 100 ms) est largement tenue en simulation, à confirmer sur
+une vraie carte.
 
 L'exactitude de 96,4 % (482/500) affichée par l'auto-test porte sur des lignes vues à
 l'entraînement : c'est un contrôle, pas une mesure de généralisation.
@@ -131,7 +152,8 @@ Comportement observé sur le broker public `broker.hivemq.com` : la première co
 MQTT peut échouer (`rc=-4`, délai dépassé), puis le nœud se reconnecte seul après 2 s,
 sans plantage. Une reconnexion spontanée a aussi été observée en cours de
 simulation. Les délais de connexion (3 s) évitent que la tâche de communication ne
-bloque le watchdog.
+bloque le watchdog. Le test formel de robustesse (coupure du broker de 60 s, hypothèse
+H2) reste à faire.
 
 ### Limites de la simulation
 
@@ -146,6 +168,9 @@ bloque le watchdog.
   au lieu de `nan`, qui n'est pas du JSON valide.
 - Les durées d'inférence viennent du simulateur : elles sont indicatives et peuvent
   différer fortement d'un vrai ESP32.
+- D2 a été acquis sur un seul type de viande (bœuf), en une seule série, à environ
+  30 °C : la généralisation à d'autres pièces ou à une chambre froide n'est pas
+  démontrée.
 - Le broker public `broker.hivemq.com` est partagé et ne permet ni TLS ni ACL maîtrisés :
   les topics sont préfixés `m2i2a/equipe07/` et aucune donnée personnelle n'est publiée.
   La sécurisation (E5) sera démontrée sur un Mosquitto local.
@@ -194,24 +219,24 @@ Figure des plis : `04_Donnees/sorties/plis.png`.
 
 | Couche | Modèle | F1 macro | Rappel « détérioré » | Taille |
 |---|---|---|---|---|
-| Baseline | Régression logistique | 0,927 ± 0,058 | 0,976 | - |
-| Fog | Forêt aléatoire, 300 arbres | 0,918 ± 0,062 | 0,983 | ~94 000 nœuds |
-| Edge | Forêt aléatoire, 5 arbres, profondeur 6 | 0,904 ± 0,054 | 0,961 | 261 nœuds, `model.h` ≈ 41 Ko de source |
+| Baseline | Régression logistique | 0,927 ± 0,058 | 0,976 ± 0,024 | - |
+| Fog | Forêt aléatoire, 300 arbres | 0,918 ± 0,062 | 0,983 ± 0,024 | ~94 000 nœuds |
+| Edge | Forêt aléatoire, 5 arbres, profondeur 6 | 0,904 ± 0,054 | 0,961 ± 0,017 | 261 nœuds, `model.h` ≈ 41 Ko de source |
 
 Valeurs détaillées : `02_Code_Source/ia/models/results.csv`, `results_par_pli.csv`,
 `confusion_*.csv`.
 
 | Critère de la fiche projet | Résultat | Verdict |
 |---|---|---|
-| H1 : écart F1 Fog − Edge ≤ 0,05 | +0,014 en moyenne (un pli à +0,058) | Validé |
-| H1 : rappel « détérioré » de l'Edge ≥ 0,90 | 0,961 | Validé |
+| H1 : écart F1 Fog − Edge ≤ 0,05 | +0,014 en moyenne ; par pli : −0,043, +0,058, +0,013, +0,032, +0,008 | Validé en moyenne ; un pli au-dessus du seuil |
+| H1 : rappel « détérioré » de l'Edge ≥ 0,90 | 0,961 ± 0,017 | Validé |
 | F1 Fog ≥ F1 baseline + 0,03 | −0,009 | Non atteint |
 
 Lecture des résultats :
 - D2 est presque linéairement séparable sur une mesure isolée : un grand modèle
   n'apporte rien par rapport à la régression logistique.
 - Ajouter au Fog un historique des capteurs sur 15 min (moyenne, écart-type,
-  pente) porte son F1 à 0,945. Cela reste sous le seuil de +0,03.
+  pente) porte son F1 à 0,945 ± 0,047. Cela reste sous le seuil de +0,03.
 - L'intérêt du Fog tient donc au contexte temporel, à l'agrégation de plusieurs
   boîtes et à la détection de dérive, pas à un classifieur plus gros.
 - La plupart des erreurs se situent aux frontières entre classes (bon ↔ excellent,
@@ -240,8 +265,9 @@ Un assistant IA (Claude, Anthropic) a été utilisé pour :
 - relire le dépôt et le README ;
 - écrire `train_models.py` (protocole de validation croisée purgée, exports) ;
 - écrire le firmware `sketch.ino` et le schéma Wokwi ;
-- corriger le firmware après les essais sous Wokwi (délais de connexion MQTT, lecture DHT22).
+- corriger le firmware après les essais sous Wokwi (délais de connexion MQTT, lecture DHT22) ;
+- relire le rapport du Jalon 2 (cohérence, calculs, formulations).
 
 Toutes les commandes ont été exécutées par l'équipe, et les résultats ci-dessus
 proviennent de ces exécutions. L'équipe a vérifié le code et reste responsable de
-son contenu.
+son contenu. La déclaration complète figure dans `00_Equipe/fiche_equipe.txt`.
