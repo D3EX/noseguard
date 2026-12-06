@@ -91,7 +91,7 @@ détection de dérive.
 
 ## 4. Lancer l'Edge
 
-Projet Wokwi : **https://wokwi.com/projects/481694099590198273**
+Projet Wokwi : **https://wokwi.com/projects/481707685617369089**
 
 Pour recréer le projet :
 1. Générer les en-têtes : `python 02_Code_Source/ia/train_models.py` (voir section 5).
