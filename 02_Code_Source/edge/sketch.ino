@@ -18,6 +18,13 @@
  * test_data.h (cible 100 %) + latence d'inference + memoire. Resultats sur le
  * moniteur serie, a capturer pour 03_Simulation/.
  *
+ * Mesure des temps d'execution C (analyse d'ordonnancabilite, [I]) :
+ *  - [C-ACQ]  : duree du corps de TaskAcquisition (hors affichage serie)
+ *  - [C-INF]  : duree du corps de TaskInference (hors affichage serie)
+ *  - [C-COM]  : duree de la preparation + publication d'un message inference
+ *  - [C-CONN] : duree bloquee a (re)connecter WiFi/MQTT (pire cas)
+ *  Les maxima sont aussi publies dans le champ "c_us" du topic status.
+ *
  * Fichiers generes par 02_Code_Source/ia/train_models.py :
  *   scaler.h, model.h, test_data.h  (ne pas modifier a la main)
  */
@@ -88,6 +95,12 @@ static volatile uint32_t isrTicks = 0;
 static volatile uint32_t lastButtonMs = 0;
 static uint32_t droppedSamples = 0;
 
+// Maxima des temps d'execution C observes (microsecondes) : [I] simulateur
+static volatile uint32_t gCAcqMaxUs  = 0;
+static volatile uint32_t gCInfMaxUs  = 0;
+static volatile uint32_t gCComMaxUs  = 0;
+static volatile uint32_t gCConnMaxUs = 0;
+
 // ------------------------------------------------------------------ utilitaires
 static inline void normalize(const float* raw, float* x) {
   for (int i = 0; i < N_FEATURES; i++) {
@@ -155,6 +168,7 @@ void TaskAcquisition(void*) {
   uint16_t row = 0;
   for (;;) {
     xSemaphoreTake(semAcq, portMAX_DELAY);       // debloquee par le timer ou le bouton
+    uint32_t tc0 = micros();                     // debut du corps de la tache (C)
 
     Sample s;
     s.seq = seq++;
@@ -169,6 +183,10 @@ void TaskAcquisition(void*) {
 
     if (xQueueSend(qSamples, &s, 0) != pdTRUE) droppedSamples++;  // jamais bloquer ici
     row = (row + 1) % TEST_NS;
+
+    uint32_t c = micros() - tc0;                 // fin du corps de la tache
+    if (c > gCAcqMaxUs) gCAcqMaxUs = c;
+    Serial.printf("[C-ACQ] %lu us (max %lu us)\n", (unsigned long)c, (unsigned long)gCAcqMaxUs);
   }
 }
 
@@ -176,6 +194,7 @@ void TaskInference(void*) {
   Sample s;
   for (;;) {
     xQueueReceive(qSamples, &s, portMAX_DELAY);
+    uint32_t tc0 = micros();                     // debut du corps de la tache (C)
     Result r;
     r.s = s;
     uint32_t t0 = micros();
@@ -185,9 +204,14 @@ void TaskInference(void*) {
     digitalWrite(PIN_LED_ALERT, r.cls == 3 ? HIGH : LOW);
     digitalWrite(PIN_LED_OK, r.cls <= 1 ? HIGH : LOW);
 
+    if (xQueueSend(qResults, &r, 0) != pdTRUE) droppedSamples++;
+
+    uint32_t c = micros() - tc0;                 // fin du corps de la tache (hors affichage)
+    if (c > gCInfMaxUs) gCInfMaxUs = c;
+
     Serial.printf("[INF] seq=%lu ligne=%u -> %s (%u us) | DHT22 %.1f degC %.1f %%\n",
                   (unsigned long)s.seq, s.row, CLASS_NAMES[r.cls], r.tInfUs, s.dhtT, s.dhtH);
-    if (xQueueSend(qResults, &r, 0) != pdTRUE) droppedSamples++;
+    Serial.printf("[C-INF] %lu us (max %lu us)\n", (unsigned long)c, (unsigned long)gCInfMaxUs);
   }
 }
 
@@ -219,10 +243,19 @@ void TaskCommunication(void*) {
   uint32_t lastStatus = 0;
 
   for (;;) {
+    // Temps bloque a (re)connecter : pire cas de la tache (inclut les attentes)
+    bool wasUp = (WiFi.status() == WL_CONNECTED) && mqtt.connected();
+    uint32_t tConn0 = micros();
     ensureConnected();
+    if (!wasUp) {
+      uint32_t cc = micros() - tConn0;
+      if (cc > gCConnMaxUs) gCConnMaxUs = cc;
+      Serial.printf("[C-CONN] %lu us (max %lu us)\n", (unsigned long)cc, (unsigned long)gCConnMaxUs);
+    }
     mqtt.loop();
 
     if (xQueueReceive(qResults, &r, pdMS_TO_TICKS(200)) == pdTRUE) {
+      uint32_t tc0 = micros();                   // debut preparation + publication (C)
       const float* v = r.s.raw;
       int n = snprintf(buf, sizeof(buf),
         "{\"box\":\"%s\",\"seq\":%lu,\"row\":%u,\"ts_ms\":%lu,"
@@ -233,22 +266,30 @@ void TaskCommunication(void*) {
         r.cls, CLASS_NAMES[r.cls], (unsigned long)r.tInfUs,
         v[0], v[1], v[2], v[3], v[4], v[5], v[6], v[7], v[8], v[9],
         r.s.dhtT, r.s.dhtH);
-      if (n > 0 && n < (int)sizeof(buf) && mqtt.publish(TOPIC_INF, buf)) {
+      bool ok = (n > 0 && n < (int)sizeof(buf) && mqtt.publish(TOPIC_INF, buf));
+      uint32_t c = micros() - tc0;               // fin preparation + publication
+      if (c > gCComMaxUs) gCComMaxUs = c;
+
+      if (ok) {
         Serial.printf("[COM] publie %s (%d o)\n", TOPIC_INF, n);
       } else {
         Serial.println(F("[COM] echec publication"));
       }
+      Serial.printf("[C-COM] %lu us (max %lu us)\n", (unsigned long)c, (unsigned long)gCComMaxUs);
     }
 
-    if (millis() - lastStatus > 30000) {          // supervision : memoire et piles
+    if (millis() - lastStatus > 30000) {          // supervision : memoire, piles, temps C
       lastStatus = millis();
       snprintf(buf, sizeof(buf),
         "{\"online\":true,\"uptime_s\":%lu,\"heap\":%u,\"heap_min\":%u,"
-        "\"stack_free\":{\"acq\":%u,\"inf\":%u,\"com\":%u},\"ticks\":%lu,\"dropped\":%lu}",
+        "\"stack_free\":{\"acq\":%u,\"inf\":%u,\"com\":%u},\"ticks\":%lu,\"dropped\":%lu,"
+        "\"c_us\":{\"acq\":%lu,\"inf\":%lu,\"com\":%lu,\"conn\":%lu}}",
         millis() / 1000, ESP.getFreeHeap(), ESP.getMinFreeHeap(),
         uxTaskGetStackHighWaterMark(hAcq), uxTaskGetStackHighWaterMark(hInf),
         uxTaskGetStackHighWaterMark(hCom), (unsigned long)isrTicks,
-        (unsigned long)droppedSamples);
+        (unsigned long)droppedSamples,
+        (unsigned long)gCAcqMaxUs, (unsigned long)gCInfMaxUs,
+        (unsigned long)gCComMaxUs, (unsigned long)gCConnMaxUs);
       mqtt.publish(TOPIC_STAT, buf, true);
       Serial.printf("[STAT] %s\n", buf);
     }
