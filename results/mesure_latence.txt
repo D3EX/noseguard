@@ -1,0 +1,19 @@
+(echauffement S2 : premiere reponse en 167 ms, ecartee)
+  (echauffement S1 : premiere reponse en 2178 ms, ecartee)
+Resultats bruts : C:\Users\FARES DH\Desktop\projet_iot\noseguard\results\latency.csv
+S2_fog    N=100  moyenne= 157.06 ms  ecart-type=107.36  mediane= 118.41  p95= 407.74  min= 87.59  max= 793.48   [M]
+          sans reponse (perdus/timeout) : 0 / 100
+S1_cloud  N=100  moyenne= 126.70 ms  ecart-type= 37.28  mediane= 116.18  p95= 201.41  min= 80.87  max= 278.90   [M]
+          sans reponse (perdus/timeout) : 0 / 100
+  (echauffement S2 : premiere reponse en 148 ms, ecartee)
+  (echauffement S1 : premiere reponse en 2161 ms, ecartee)
+Resultats bruts : C:\Users\FARES DH\Desktop\projet_iot\noseguard\results\latency.csv
+S2_fog    N=100  moyenne= 195.17 ms  ecart-type=461.51  mediane= 121.99  p95= 409.16  min= 87.93  max=4715.30   [M]
+          sans reponse (perdus/timeout) : 0 / 100
+S1_cloud  N=100  moyenne= 129.38 ms  ecart-type= 39.85  mediane= 120.16  p95= 183.67  min= 88.20  max= 409.12   [M]
+          sans reponse (perdus/timeout) : 0 / 100
+| Scenario | N | moyenne (ms) | ecart-type | mediane | p95 | min | max |
+|---|---|---|---|---|---|---|---|
+| S1_cloud | 100 | 129.38 | 39.85 | 120.16 | 183.67 | 88.20 | 409.12 |
+| S2_fog | 100 | 195.17 | 461.51 | 121.99 | 409.16 | 87.93 | 4715.30 |
+| S3 (local, [I]) | - | 0.043 | - | - | - | - | - |
