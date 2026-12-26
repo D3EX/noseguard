@@ -1,0 +1,14 @@
+# Fog : broker Mosquitto securise (mots de passe + ACL + TLS)
+# Avant le premier lancement : bash setup_security.sh   (cree passwd, certificats, .env)
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2
+    container_name: noseguard-mosquitto
+    ports:
+      - "127.0.0.1:1883:1883"   # MQTT + mot de passe, local uniquement
+      - "8883:8883"             # MQTT + TLS
+    volumes:
+      - ./mosquitto/config:/mosquitto/config
+      - ./mosquitto/data:/mosquitto/data
+      - ./mosquitto/log:/mosquitto/log
+    restart: unless-stopped
