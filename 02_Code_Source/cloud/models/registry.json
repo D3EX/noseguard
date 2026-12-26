@@ -1,0 +1,22 @@
+{
+  "versions": [
+    {
+      "version": 1,
+      "f1": 0.918,
+      "created": "2026-12-19 19:37:53",
+      "path": "model_fog_v1.joblib"
+    },
+    {
+      "version": 2,
+      "f1": 0.918,
+      "created": "2026-12-21 12:36:00",
+      "path": "model_fog_v2.joblib"
+    }
+  ],
+  "latest": {
+    "version": 2,
+    "f1": 0.918,
+    "created": "2026-12-21 12:36:00",
+    "path": "model_fog_v2.joblib"
+  }
+}
