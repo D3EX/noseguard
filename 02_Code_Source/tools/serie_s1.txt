@@ -1,0 +1,330 @@
+
+NoseGuard Edge - equipe 07
+Session : wk-741481c81b0d9baf | mode S3 : 0
+
+=== AUTO-TEST : concordance PC / ESP32 sur test_data.h ===
+Concordance PC/ESP32 : 500/500 (100.0 %)
+Exactitude vs verite : 482/500 (96.4 %)  [lignes vues a l'entrainement : controle, pas une mesure de generalisation]
+Latence normalisation+inference : moy 102.3 us | min 3 us | max 171 us
+Memoire : tas libre 283780 o | tas min 251856 o | flash sketch 944144 o
+=== FIN AUTO-TEST ===
+
+[C-ACQ] 6194 us (max 6194 us)
+[INF] seq=0 ligne=0 -> excellent (26 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 46 us (max 46 us)
+[COM] WiFi OK, IP 10.10.0.2
+[COM] MQTT connecte
+[C-CONN] 2999259 us (max 2999259 us)
+[COM] publie m2i2a/equipe07/edge/box01/inference (243 o)
+[C-COM] 6924 us (max 6924 us)
+[COM] commande recue : modele v1, seuil 0.62
+[C-ACQ] 5718 us (max 6194 us)
+[INF] seq=1 ligne=1 -> excellent (40 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 90 us (max 90 us)
+[COM] publie m2i2a/equipe07/edge/box01/inference (244 o)
+[C-COM] 7111 us (max 7111 us)
+[C-ACQ] 5767 us (max 6194 us)
+[INF] seq=2 ligne=2 -> excellent (44 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 94 us (max 94 us)
+[COM] publie m2i2a/equipe07/edge/box01/inference (243 o)
+[C-COM] 7282 us (max 7282 us)
+[C-ACQ] 5764 us (max 6194 us)
+[INF] seq=3 ligne=3 -> excellent (43 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 92 us (max 94 us)
+[COM] publie m2i2a/equipe07/edge/box01/inference (243 o)
+[C-COM] 7227 us (max 7282 us)
+[C-ACQ] 5758 us (max 6194 us)
+[INF] seq=4 ligne=4 -> excellent (43 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 92 us (max 94 us)
+[COM] publie m2i2a/equipe07/edge/box01/inference (242 o)
+[C-COM] 7154 us (max 7282 us)
+[STAT] {"online":true,"uptime_s":30,"heap":216252,"heap_min":209516,"stack_free":{"acq":2532,"inf":1660,"com":4684},"ticks":4,"dropped":0,"skipped":0,"model_v":1,"thr":0.62,"session":"wk-741481c81b0d9baf","c_us":{"acq":6194,"inf":94,"com":7282,"conn":2999259}}
+[C-ACQ] 5765 us (max 6194 us)
+[INF] seq=5 ligne=5 -> excellent (43 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 92 us (max 94 us)
+[COM] publie m2i2a/equipe07/edge/box01/inference (242 o)
+[C-COM] 7221 us (max 7282 us)
+[C-ACQ] 5758 us (max 6194 us)
+[INF] seq=6 ligne=6 -> excellent (43 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 93 us (max 94 us)
+[COM] publie m2i2a/equipe07/edge/box01/inference (241 o)
+[C-COM] 7158 us (max 7282 us)
+[C-ACQ] 5759 us (max 6194 us)
+[INF] seq=7 ligne=7 -> excellent (44 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 94 us (max 94 us)
+[COM] publie m2i2a/equipe07/edge/box01/inference (241 o)
+[C-COM] 7220 us (max 7282 us)
+[C-ACQ] 5759 us (max 6194 us)
+[INF] seq=8 ligne=8 -> excellent (43 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 92 us (max 94 us)
+[COM] publie m2i2a/equipe07/edge/box01/inference (240 o)
+[C-COM] 6894 us (max 7282 us)
+[C-ACQ] 5765 us (max 6194 us)
+[INF] seq=9 ligne=9 -> excellent (42 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 91 us (max 94 us)
+[COM] publie m2i2a/equipe07/edge/box01/inference (242 o)
+[C-COM] 7220 us (max 7282 us)
+[C-ACQ] 5758 us (max 6194 us)
+[INF] seq=10 ligne=10 -> excellent (42 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 91 us (max 94 us)
+[COM] publie m2i2a/equipe07/edge/box01/inference (245 o)
+[C-COM] 5761 us (max 7282 us)
+[STAT] {"online":true,"uptime_s":60,"heap":216252,"heap_min":209516,"stack_free":{"acq":2532,"inf":1660,"com":4684},"ticks":10,"dropped":0,"skipped":0,"model_v":1,"thr":0.62,"session":"wk-741481c81b0d9baf","c_us":{"acq":6194,"inf":94,"com":7282,"conn":2999259}}
+[C-ACQ] 5760 us (max 6194 us)
+[INF] seq=11 ligne=11 -> excellent (42 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 91 us (max 94 us)
+[COM] publie m2i2a/equipe07/edge/box01/inference (245 o)
+[C-COM] 7264 us (max 7282 us)
+[C-ACQ] 5757 us (max 6194 us)
+[INF] seq=12 ligne=12 -> excellent (42 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 91 us (max 94 us)
+[COM] publie m2i2a/equipe07/edge/box01/inference (245 o)
+[C-COM] 7265 us (max 7282 us)
+[C-ACQ] 5755 us (max 6194 us)
+[INF] seq=13 ligne=13 -> excellent (42 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 91 us (max 94 us)
+[COM] publie m2i2a/equipe07/edge/box01/inference (245 o)
+[C-COM] 7265 us (max 7282 us)
+[C-ACQ] 5760 us (max 6194 us)
+[INF] seq=14 ligne=14 -> excellent (42 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 91 us (max 94 us)
+[COM] publie m2i2a/equipe07/edge/box01/inference (245 o)
+[C-COM] 7264 us (max 7282 us)
+[C-ACQ] 5760 us (max 6194 us)
+[INF] seq=15 ligne=15 -> excellent (42 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 91 us (max 94 us)
+[COM] publie m2i2a/equipe07/edge/box01/inference (245 o)
+[C-COM] 7284 us (max 7284 us)
+[C-ACQ] 5760 us (max 6194 us)
+[INF] seq=16 ligne=16 -> excellent (42 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 91 us (max 94 us)
+[COM] publie m2i2a/equipe07/edge/box01/inference (245 o)
+[C-COM] 7264 us (max 7284 us)
+[STAT] {"online":true,"uptime_s":90,"heap":216252,"heap_min":209516,"stack_free":{"acq":2532,"inf":1660,"com":4684},"ticks":16,"dropped":0,"skipped":0,"model_v":1,"thr":0.62,"session":"wk-741481c81b0d9baf","c_us":{"acq":6194,"inf":94,"com":7284,"conn":2999259}}
+[C-ACQ] 5757 us (max 6194 us)
+[INF] seq=17 ligne=17 -> excellent (42 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 91 us (max 94 us)
+[COM] publie m2i2a/equipe07/edge/box01/inference (245 o)
+[C-COM] 7284 us (max 7284 us)
+[C-ACQ] 5759 us (max 6194 us)
+[INF] seq=18 ligne=18 -> excellent (42 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 91 us (max 94 us)
+[COM] publie m2i2a/equipe07/edge/box01/inference (245 o)
+[C-COM] 7264 us (max 7284 us)
+[C-ACQ] 5759 us (max 6194 us)
+[INF] seq=19 ligne=19 -> excellent (42 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 91 us (max 94 us)
+[COM] publie m2i2a/equipe07/edge/box01/inference (245 o)
+[C-COM] 7232 us (max 7284 us)
+[C-ACQ] 5759 us (max 6194 us)
+[INF] seq=20 ligne=20 -> excellent (42 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 91 us (max 94 us)
+[COM] publie m2i2a/equipe07/edge/box01/inference (244 o)
+[C-COM] 7225 us (max 7284 us)
+[C-ACQ] 5757 us (max 6194 us)
+[INF] seq=21 ligne=21 -> excellent (42 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 91 us (max 94 us)
+[COM] publie m2i2a/equipe07/edge/box01/inference (244 o)
+[C-COM] 7169 us (max 7284 us)
+[C-ACQ] 5759 us (max 6194 us)
+[INF] seq=22 ligne=22 -> excellent (42 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 91 us (max 94 us)
+[COM] publie m2i2a/equipe07/edge/box01/inference (244 o)
+[C-COM] 7211 us (max 7284 us)
+[STAT] {"online":true,"uptime_s":120,"heap":216252,"heap_min":209516,"stack_free":{"acq":2532,"inf":1660,"com":4684},"ticks":22,"dropped":0,"skipped":0,"model_v":1,"thr":0.62,"session":"wk-741481c81b0d9baf","c_us":{"acq":6194,"inf":94,"com":7284,"conn":2999259}}
+[C-ACQ] 5758 us (max 6194 us)
+[INF] seq=23 ligne=23 -> excellent (42 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 91 us (max 94 us)
+[COM] publie m2i2a/equipe07/edge/box01/inference (244 o)
+[C-COM] 7202 us (max 7284 us)
+[C-ACQ] 5757 us (max 6194 us)
+[INF] seq=24 ligne=24 -> excellent (42 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 91 us (max 94 us)
+[COM] publie m2i2a/equipe07/edge/box01/inference (244 o)
+[C-COM] 7210 us (max 7284 us)
+[C-ACQ] 5757 us (max 6194 us)
+[INF] seq=25 ligne=25 -> excellent (42 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 91 us (max 94 us)
+[COM] publie m2i2a/equipe07/edge/box01/inference (244 o)
+[C-COM] 7205 us (max 7284 us)
+[C-ACQ] 5757 us (max 6194 us)
+[INF] seq=26 ligne=26 -> excellent (42 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 91 us (max 94 us)
+[COM] publie m2i2a/equipe07/edge/box01/inference (244 o)
+[C-COM] 7222 us (max 7284 us)
+[C-ACQ] 5755 us (max 6194 us)
+[INF] seq=27 ligne=27 -> excellent (42 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 91 us (max 94 us)
+[COM] publie m2i2a/equipe07/edge/box01/inference (244 o)
+[C-COM] 7221 us (max 7284 us)
+[C-ACQ] 5750 us (max 6194 us)
+[INF] seq=28 ligne=28 -> excellent (42 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 91 us (max 94 us)
+[COM] publie m2i2a/equipe07/edge/box01/inference (244 o)
+[C-COM] 7113 us (max 7284 us)
+[STAT] {"online":true,"uptime_s":150,"heap":216292,"heap_min":209516,"stack_free":{"acq":2532,"inf":1660,"com":4684},"ticks":28,"dropped":0,"skipped":0,"model_v":1,"thr":0.62,"session":"wk-741481c81b0d9baf","c_us":{"acq":6194,"inf":94,"com":7284,"conn":2999259}}
+[C-ACQ] 5755 us (max 6194 us)
+[INF] seq=29 ligne=29 -> excellent (42 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 91 us (max 94 us)
+[COM] publie m2i2a/equipe07/edge/box01/inference (244 o)
+[C-COM] 7156 us (max 7284 us)
+[C-ACQ] 5748 us (max 6194 us)
+[INF] seq=30 ligne=30 -> excellent (42 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 91 us (max 94 us)
+[COM] publie m2i2a/equipe07/edge/box01/inference (244 o)
+[C-COM] 7224 us (max 7284 us)
+[C-ACQ] 5748 us (max 6194 us)
+[INF] seq=31 ligne=31 -> excellent (46 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 96 us (max 96 us)
+[COM] publie m2i2a/equipe07/edge/box01/inference (244 o)
+[C-COM] 7215 us (max 7284 us)
+[C-ACQ] 5748 us (max 6194 us)
+[INF] seq=32 ligne=32 -> excellent (49 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 99 us (max 99 us)
+[COM] publie m2i2a/equipe07/edge/box01/inference (244 o)
+[C-COM] 7161 us (max 7284 us)
+[C-ACQ] 5750 us (max 6194 us)
+[INF] seq=33 ligne=33 -> excellent (49 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 99 us (max 99 us)
+[COM] publie m2i2a/equipe07/edge/box01/inference (244 o)
+[C-COM] 7225 us (max 7284 us)
+[C-ACQ] 5748 us (max 6194 us)
+[INF] seq=34 ligne=34 -> excellent (49 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 99 us (max 99 us)
+[COM] publie m2i2a/equipe07/edge/box01/inference (244 o)
+[C-COM] 7086 us (max 7284 us)
+[STAT] {"online":true,"uptime_s":180,"heap":216292,"heap_min":209516,"stack_free":{"acq":2532,"inf":1660,"com":4684},"ticks":34,"dropped":0,"skipped":0,"model_v":1,"thr":0.62,"session":"wk-741481c81b0d9baf","c_us":{"acq":6194,"inf":99,"com":7284,"conn":2999259}}
+[C-ACQ] 5750 us (max 6194 us)
+[INF] seq=35 ligne=35 -> excellent (42 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 91 us (max 99 us)
+[COM] publie m2i2a/equipe07/edge/box01/inference (244 o)
+[C-COM] 5456 us (max 7284 us)
+[C-ACQ] 5747 us (max 6194 us)
+[INF] seq=36 ligne=36 -> excellent (43 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 92 us (max 99 us)
+[COM] publie m2i2a/equipe07/edge/box01/inference (244 o)
+[C-COM] 6870 us (max 7284 us)
+[C-ACQ] 5746 us (max 6194 us)
+[INF] seq=37 ligne=37 -> excellent (43 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 92 us (max 99 us)
+[COM] publie m2i2a/equipe07/edge/box01/inference (243 o)
+[C-COM] 7083 us (max 7284 us)
+[C-ACQ] 5748 us (max 6194 us)
+[INF] seq=38 ligne=38 -> excellent (43 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 92 us (max 99 us)
+[COM] publie m2i2a/equipe07/edge/box01/inference (243 o)
+[C-COM] 6870 us (max 7284 us)
+[C-ACQ] 5748 us (max 6194 us)
+[INF] seq=39 ligne=39 -> excellent (43 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 92 us (max 99 us)
+[COM] publie m2i2a/equipe07/edge/box01/inference (243 o)
+[C-COM] 6865 us (max 7284 us)
+[C-ACQ] 5747 us (max 6194 us)
+[INF] seq=40 ligne=40 -> excellent (43 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 92 us (max 99 us)
+[COM] publie m2i2a/equipe07/edge/box01/inference (243 o)
+[C-COM] 6867 us (max 7284 us)
+[STAT] {"online":true,"uptime_s":211,"heap":216292,"heap_min":207912,"stack_free":{"acq":2532,"inf":1660,"com":4684},"ticks":40,"dropped":0,"skipped":0,"model_v":1,"thr":0.62,"session":"wk-741481c81b0d9baf","c_us":{"acq":6194,"inf":99,"com":7284,"conn":2999259}}
+[C-ACQ] 5746 us (max 6194 us)
+[INF] seq=41 ligne=41 -> excellent (43 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 92 us (max 99 us)
+[COM] publie m2i2a/equipe07/edge/box01/inference (243 o)
+[C-COM] 8684 us (max 8684 us)
+[C-ACQ] 5748 us (max 6194 us)
+[INF] seq=42 ligne=42 -> excellent (43 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 92 us (max 99 us)
+[COM] publie m2i2a/equipe07/edge/box01/inference (243 o)
+[C-COM] 7092 us (max 8684 us)
+[C-ACQ] 5750 us (max 6194 us)
+[INF] seq=43 ligne=43 -> excellent (43 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 92 us (max 99 us)
+[COM] publie m2i2a/equipe07/edge/box01/inference (244 o)
+[C-COM] 7089 us (max 8684 us)
+[C-ACQ] 5750 us (max 6194 us)
+[INF] seq=44 ligne=44 -> excellent (63 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 112 us (max 112 us)
+[COM] publie m2i2a/equipe07/edge/box01/inference (244 o)
+[C-COM] 7090 us (max 8684 us)
+[C-ACQ] 5746 us (max 6194 us)
+[INF] seq=45 ligne=45 -> excellent (43 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 92 us (max 112 us)
+[COM] publie m2i2a/equipe07/edge/box01/inference (243 o)
+[C-COM] 7030 us (max 8684 us)
+[C-ACQ] 5749 us (max 6194 us)
+[INF] seq=46 ligne=46 -> excellent (63 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 112 us (max 112 us)
+[COM] publie m2i2a/equipe07/edge/box01/inference (244 o)
+[C-COM] 7139 us (max 8684 us)
+[C-ACQ] 5747 us (max 6194 us)
+[INF] seq=47 ligne=47 -> excellent (63 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 112 us (max 112 us)
+[COM] publie m2i2a/equipe07/edge/box01/inference (244 o)
+[C-COM] 7085 us (max 8684 us)
+[STAT] {"online":true,"uptime_s":241,"heap":214656,"heap_min":207912,"stack_free":{"acq":2532,"inf":1660,"com":4684},"ticks":47,"dropped":0,"skipped":0,"model_v":1,"thr":0.62,"session":"wk-741481c81b0d9baf","c_us":{"acq":6194,"inf":112,"com":8684,"conn":2999259}}
+[C-ACQ] 5749 us (max 6194 us)
+[INF] seq=48 ligne=48 -> excellent (63 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 112 us (max 112 us)
+[COM] publie m2i2a/equipe07/edge/box01/inference (244 o)
+[C-COM] 7071 us (max 8684 us)
+[C-ACQ] 5745 us (max 6194 us)
+[INF] seq=49 ligne=49 -> excellent (43 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 92 us (max 112 us)
+[COM] publie m2i2a/equipe07/edge/box01/inference (243 o)
+[C-COM] 7092 us (max 8684 us)
+[C-ACQ] 5739 us (max 6194 us)
+[INF] seq=50 ligne=50 -> excellent (43 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 92 us (max 112 us)
+[COM] publie m2i2a/equipe07/edge/box01/inference (244 o)
+[C-COM] 7085 us (max 8684 us)
+[C-ACQ] 5739 us (max 6194 us)
+[INF] seq=51 ligne=51 -> excellent (63 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 112 us (max 112 us)
+[COM] publie m2i2a/equipe07/edge/box01/inference (244 o)
+[C-COM] 7160 us (max 8684 us)
+[C-ACQ] 5739 us (max 6194 us)
+[INF] seq=52 ligne=52 -> excellent (63 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 112 us (max 112 us)
+[COM] publie m2i2a/equipe07/edge/box01/inference (244 o)
+[C-COM] 7203 us (max 8684 us)
+[C-ACQ] 5739 us (max 6194 us)
+[INF] seq=53 ligne=53 -> excellent (63 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 112 us (max 112 us)
+[COM] publie m2i2a/equipe07/edge/box01/inference (244 o)
+[C-COM] 7147 us (max 8684 us)
+[STAT] {"online":true,"uptime_s":271,"heap":216292,"heap_min":207912,"stack_free":{"acq":2532,"inf":1660,"com":4684},"ticks":53,"dropped":0,"skipped":0,"model_v":1,"thr":0.62,"session":"wk-741481c81b0d9baf","c_us":{"acq":6194,"inf":112,"com":8684,"conn":2999259}}
+[C-ACQ] 5740 us (max 6194 us)
+[INF] seq=54 ligne=54 -> excellent (62 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 112 us (max 112 us)
+[COM] publie m2i2a/equipe07/edge/box01/inference (244 o)
+[C-COM] 7146 us (max 8684 us)
+[C-ACQ] 5739 us (max 6194 us)
+[INF] seq=55 ligne=55 -> excellent (43 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 92 us (max 112 us)
+[COM] publie m2i2a/equipe07/edge/box01/inference (244 o)
+[C-COM] 8121 us (max 8684 us)
+[C-ACQ] 5739 us (max 6194 us)
+[INF] seq=56 ligne=56 -> excellent (62 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 112 us (max 112 us)
+[COM] publie m2i2a/equipe07/edge/box01/inference (244 o)
+[C-COM] 7148 us (max 8684 us)
+[C-ACQ] 5737 us (max 6194 us)
+[INF] seq=57 ligne=57 -> excellent (63 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 112 us (max 112 us)
+[COM] publie m2i2a/equipe07/edge/box01/inference (244 o)
+[C-COM] 7145 us (max 8684 us)
+[C-ACQ] 5737 us (max 6194 us)
+[INF] seq=58 ligne=58 -> excellent (62 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 112 us (max 112 us)
+[COM] publie m2i2a/equipe07/edge/box01/inference (244 o)
+[C-COM] 7164 us (max 8684 us)
+[C-ACQ] 5737 us (max 6194 us)
+[INF] seq=59 ligne=59 -> excellent (75 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 125 us (max 125 us)
+[COM] publie m2i2a/equipe07/edge/box01/inference (245 o)
+[C-COM] 7194 us (max 8684 us)
+[STAT] {"online":true,"uptime_s":301,"heap":216292,"heap_min":207912,"stack_free":{"acq":2532,"inf":1660,"com":4684},"ticks":59,"dropped":0,"skipped":0,"model_v":1,"thr":0.62,"session":"wk-741481c81b0d9baf","c_us":{"acq":6194,"inf":125,"com":8684,"conn":2999259}}
+[C-ACQ] 5736 us (max 6194 us)
+[INF] seq=60 ligne=60 -> excellent (76 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 125 us (max 125 us)
+[COM] publie m2i2a/equipe07/edge/box01/inference (245 o)
+[C-COM] 7249 us (max 8684 us)

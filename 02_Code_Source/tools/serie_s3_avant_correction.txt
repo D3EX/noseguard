@@ -1,0 +1,332 @@
+NoseGuard Edge - equipe 07
+Session : wk-48fb065cda1684ea | mode S3 : 1
+
+=== AUTO-TEST : concordance PC / ESP32 sur test_data.h ===
+Concordance PC/ESP32 : 500/500 (100.0 %)
+Exactitude vs verite : 482/500 (96.4 %)  [lignes vues a l'entrainement : controle, pas une mesure de generalisation]
+Latence normalisation+inference : moy 102.6 us | min 3 us | max 162 us
+Memoire : tas libre 283772 o | tas min 251848 o | flash sketch 944352 o
+=== FIN AUTO-TEST ===
+
+[C-ACQ] 6395 us (max 6395 us)
+[INF] seq=0 ligne=0 -> excellent (26 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 46 us (max 46 us)
+[COM] WiFi OK, IP 10.10.0.2
+[COM] MQTT connecte
+[C-CONN] 3369459 us (max 3369459 us)
+[COM] publie m2i2a/equipe07/edge/box01/inference (243 o)
+[C-COM] 6967 us (max 6967 us)
+[COM] commande recue : modele v1, seuil 0.62
+[C-ACQ] 5904 us (max 6395 us)
+[INF] seq=1 ligne=1 -> excellent (41 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 90 us (max 90 us)
+[COM] S3 : mesure non emise (classe inchangee)
+[C-COM] 3095 us (max 6967 us)
+[C-ACQ] 5964 us (max 6395 us)
+[INF] seq=2 ligne=2 -> excellent (45 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 93 us (max 93 us)
+[COM] S3 : mesure non emise (classe inchangee)
+[C-COM] 3010 us (max 6967 us)
+[C-ACQ] 5964 us (max 6395 us)
+[INF] seq=3 ligne=3 -> excellent (43 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 92 us (max 93 us)
+[COM] S3 : mesure non emise (classe inchangee)
+[C-COM] 2859 us (max 6967 us)
+[C-ACQ] 5964 us (max 6395 us)
+[INF] seq=4 ligne=4 -> excellent (43 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 92 us (max 93 us)
+[COM] S3 : mesure non emise (classe inchangee)
+[C-COM] 2805 us (max 6967 us)
+[C-ACQ] 5964 us (max 6395 us)
+[INF] seq=5 ligne=5 -> excellent (43 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 92 us (max 93 us)
+[COM] S3 : mesure non emise (classe inchangee)
+[C-COM] 2825 us (max 6967 us)
+[STAT] {"online":true,"uptime_s":30,"heap":216236,"heap_min":209496,"stack_free":{"acq":2532,"inf":1660,"com":4668},"ticks":5,"dropped":0,"skipped":5,"model_v":1,"thr":0.62,"session":"wk-48fb065cda1684ea","c_us":{"acq":6395,"inf":93,"com":6967,"conn":3369459}}
+[C-ACQ] 5964 us (max 6395 us)
+[INF] seq=6 ligne=6 -> excellent (44 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 92 us (max 93 us)
+[COM] S3 : mesure non emise (classe inchangee)
+[C-COM] 2778 us (max 6967 us)
+[C-ACQ] 5948 us (max 6395 us)
+[INF] seq=7 ligne=7 -> excellent (45 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 93 us (max 93 us)
+[COM] S3 : mesure non emise (classe inchangee)
+[C-COM] 2804 us (max 6967 us)
+[C-ACQ] 5963 us (max 6395 us)
+[INF] seq=8 ligne=8 -> excellent (44 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 92 us (max 93 us)
+[COM] S3 : mesure non emise (classe inchangee)
+[C-COM] 2579 us (max 6967 us)
+[C-ACQ] 5963 us (max 6395 us)
+[INF] seq=9 ligne=9 -> excellent (42 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 91 us (max 93 us)
+[COM] S3 : mesure non emise (classe inchangee)
+[C-COM] 2833 us (max 6967 us)
+[C-ACQ] 5963 us (max 6395 us)
+[INF] seq=10 ligne=10 -> excellent (42 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 91 us (max 93 us)
+[COM] S3 : mesure non emise (classe inchangee)
+[C-COM] 2939 us (max 6967 us)
+[C-ACQ] 5964 us (max 6395 us)
+[INF] seq=11 ligne=11 -> excellent (42 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 91 us (max 93 us)
+[COM] S3 : mesure non emise (classe inchangee)
+[C-COM] 2935 us (max 6967 us)
+[STAT] {"online":true,"uptime_s":60,"heap":216236,"heap_min":209496,"stack_free":{"acq":2532,"inf":1660,"com":4668},"ticks":11,"dropped":0,"skipped":11,"model_v":1,"thr":0.62,"session":"wk-48fb065cda1684ea","c_us":{"acq":6395,"inf":93,"com":6967,"conn":3369459}}
+[C-ACQ] 5962 us (max 6395 us)
+[INF] seq=12 ligne=12 -> excellent (42 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 91 us (max 93 us)
+[COM] S3 : mesure non emise (classe inchangee)
+[C-COM] 2962 us (max 6967 us)
+[C-ACQ] 5963 us (max 6395 us)
+[INF] seq=13 ligne=13 -> excellent (42 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 91 us (max 93 us)
+[COM] publie m2i2a/equipe07/edge/box01/inference (245 o)
+[C-COM] 7266 us (max 7266 us)
+[C-ACQ] 5963 us (max 6395 us)
+[INF] seq=14 ligne=14 -> excellent (42 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 91 us (max 93 us)
+[COM] S3 : mesure non emise (classe inchangee)
+[C-COM] 2938 us (max 7266 us)
+[C-ACQ] 5963 us (max 6395 us)
+[INF] seq=15 ligne=15 -> excellent (42 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 91 us (max 93 us)
+[COM] S3 : mesure non emise (classe inchangee)
+[C-COM] 2904 us (max 7266 us)
+[C-ACQ] 5962 us (max 6395 us)
+[INF] seq=16 ligne=16 -> excellent (42 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 91 us (max 93 us)
+[COM] S3 : mesure non emise (classe inchangee)
+[C-COM] 2941 us (max 7266 us)
+[C-ACQ] 5962 us (max 6395 us)
+[INF] seq=17 ligne=17 -> excellent (42 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 91 us (max 93 us)
+[COM] S3 : mesure non emise (classe inchangee)
+[C-COM] 2935 us (max 7266 us)
+[STAT] {"online":true,"uptime_s":90,"heap":216236,"heap_min":209496,"stack_free":{"acq":2532,"inf":1660,"com":4668},"ticks":17,"dropped":0,"skipped":16,"model_v":1,"thr":0.62,"session":"wk-48fb065cda1684ea","c_us":{"acq":6395,"inf":93,"com":7266,"conn":3369459}}
+[C-ACQ] 5962 us (max 6395 us)
+[INF] seq=18 ligne=18 -> excellent (42 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 91 us (max 93 us)
+[COM] S3 : mesure non emise (classe inchangee)
+[C-COM] 2897 us (max 7266 us)
+[C-ACQ] 5962 us (max 6395 us)
+[INF] seq=19 ligne=19 -> excellent (42 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 91 us (max 93 us)
+[COM] S3 : mesure non emise (classe inchangee)
+[C-COM] 2847 us (max 7266 us)
+[C-ACQ] 5962 us (max 6395 us)
+[INF] seq=20 ligne=20 -> excellent (42 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 91 us (max 93 us)
+[COM] S3 : mesure non emise (classe inchangee)
+[C-COM] 2816 us (max 7266 us)
+[C-ACQ] 5962 us (max 6395 us)
+[INF] seq=21 ligne=21 -> excellent (42 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 91 us (max 93 us)
+[COM] S3 : mesure non emise (classe inchangee)
+[C-COM] 2789 us (max 7266 us)
+[C-ACQ] 5962 us (max 6395 us)
+[INF] seq=22 ligne=22 -> excellent (42 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 91 us (max 93 us)
+[COM] S3 : mesure non emise (classe inchangee)
+[C-COM] 2808 us (max 7266 us)
+[COM] MQTT connecte
+[C-CONN] 2282215 us (max 3369459 us)
+[COM] commande recue : modele v1, seuil 0.62
+[C-ACQ] 5962 us (max 6395 us)
+[INF] seq=23 ligne=23 -> excellent (42 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 91 us (max 93 us)
+[COM] S3 : mesure non emise (classe inchangee)
+[C-COM] 2836 us (max 7266 us)
+[STAT] {"online":true,"uptime_s":120,"heap":216248,"heap_min":208512,"stack_free":{"acq":2532,"inf":1660,"com":4668},"ticks":23,"dropped":0,"skipped":22,"model_v":1,"thr":0.62,"session":"wk-48fb065cda1684ea","c_us":{"acq":6395,"inf":93,"com":7266,"conn":3369459}}
+[C-ACQ] 5962 us (max 6395 us)
+[INF] seq=24 ligne=24 -> excellent (42 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 91 us (max 93 us)
+[COM] S3 : mesure non emise (classe inchangee)
+[C-COM] 2829 us (max 7266 us)
+[C-ACQ] 5961 us (max 6395 us)
+[INF] seq=25 ligne=25 -> excellent (42 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 91 us (max 93 us)
+[COM] S3 : mesure non emise (classe inchangee)
+[C-COM] 2834 us (max 7266 us)
+[C-ACQ] 5961 us (max 6395 us)
+[INF] seq=26 ligne=26 -> excellent (42 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 91 us (max 93 us)
+[COM] publie m2i2a/equipe07/edge/box01/inference (244 o)
+[C-COM] 7222 us (max 7266 us)
+[C-ACQ] 5960 us (max 6395 us)
+[INF] seq=27 ligne=27 -> excellent (42 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 91 us (max 93 us)
+[COM] S3 : mesure non emise (classe inchangee)
+[C-COM] 2851 us (max 7266 us)
+[C-ACQ] 5960 us (max 6395 us)
+[INF] seq=28 ligne=28 -> excellent (42 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 91 us (max 93 us)
+[COM] S3 : mesure non emise (classe inchangee)
+[C-COM] 2785 us (max 7266 us)
+[C-ACQ] 5960 us (max 6395 us)
+[INF] seq=29 ligne=29 -> excellent (42 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 91 us (max 93 us)
+[COM] S3 : mesure non emise (classe inchangee)
+[C-COM] 2816 us (max 7266 us)
+[STAT] {"online":true,"uptime_s":150,"heap":216288,"heap_min":208512,"stack_free":{"acq":2532,"inf":1660,"com":4668},"ticks":29,"dropped":0,"skipped":27,"model_v":1,"thr":0.62,"session":"wk-48fb065cda1684ea","c_us":{"acq":6395,"inf":93,"com":7266,"conn":3369459}}
+[C-ACQ] 5963 us (max 6395 us)
+[INF] seq=30 ligne=30 -> excellent (42 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 91 us (max 93 us)
+[COM] S3 : mesure non emise (classe inchangee)
+[C-COM] 2824 us (max 7266 us)
+[C-ACQ] 5963 us (max 6395 us)
+[INF] seq=31 ligne=31 -> excellent (47 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 95 us (max 95 us)
+[COM] S3 : mesure non emise (classe inchangee)
+[C-COM] 2839 us (max 7266 us)
+[C-ACQ] 5941 us (max 6395 us)
+[INF] seq=32 ligne=32 -> excellent (50 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 98 us (max 98 us)
+[COM] S3 : mesure non emise (classe inchangee)
+[C-COM] 2783 us (max 7266 us)
+[C-ACQ] 5961 us (max 6395 us)
+[INF] seq=33 ligne=33 -> excellent (50 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 98 us (max 98 us)
+[COM] S3 : mesure non emise (classe inchangee)
+[C-COM] 2828 us (max 7266 us)
+[C-ACQ] 5957 us (max 6395 us)
+[INF] seq=34 ligne=34 -> excellent (50 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 98 us (max 98 us)
+[COM] S3 : mesure non emise (classe inchangee)
+[C-COM] 2715 us (max 7266 us)
+[C-ACQ] 5952 us (max 6395 us)
+[INF] seq=35 ligne=35 -> excellent (42 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 91 us (max 98 us)
+[COM] S3 : mesure non emise (classe inchangee)
+[C-COM] 2560 us (max 7266 us)
+[STAT] {"online":true,"uptime_s":180,"heap":216288,"heap_min":208512,"stack_free":{"acq":2532,"inf":1660,"com":4668},"ticks":35,"dropped":0,"skipped":33,"model_v":1,"thr":0.62,"session":"wk-48fb065cda1684ea","c_us":{"acq":6395,"inf":98,"com":7266,"conn":3369459}}
+[C-ACQ] 5954 us (max 6395 us)
+[INF] seq=36 ligne=36 -> excellent (43 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 92 us (max 98 us)
+[COM] S3 : mesure non emise (classe inchangee)
+[C-COM] 2525 us (max 7266 us)
+[C-ACQ] 5954 us (max 6395 us)
+[INF] seq=37 ligne=37 -> excellent (43 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 92 us (max 98 us)
+[COM] S3 : mesure non emise (classe inchangee)
+[C-COM] 2662 us (max 7266 us)
+[C-ACQ] 5953 us (max 6395 us)
+[INF] seq=38 ligne=38 -> excellent (43 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 92 us (max 98 us)
+[COM] S3 : mesure non emise (classe inchangee)
+[C-COM] 2545 us (max 7266 us)
+[C-ACQ] 5953 us (max 6395 us)
+[INF] seq=39 ligne=39 -> excellent (43 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 92 us (max 98 us)
+[COM] publie m2i2a/equipe07/edge/box01/inference (243 o)
+[C-COM] 6894 us (max 7266 us)
+[C-ACQ] 5953 us (max 6395 us)
+[INF] seq=40 ligne=40 -> excellent (43 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 92 us (max 98 us)
+[COM] S3 : mesure non emise (classe inchangee)
+[C-COM] 2554 us (max 7266 us)
+[C-ACQ] 5953 us (max 6395 us)
+[INF] seq=41 ligne=41 -> excellent (43 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 92 us (max 98 us)
+[COM] S3 : mesure non emise (classe inchangee)
+[C-COM] 2567 us (max 7266 us)
+[STAT] {"online":true,"uptime_s":211,"heap":216288,"heap_min":208512,"stack_free":{"acq":2532,"inf":1660,"com":4668},"ticks":41,"dropped":0,"skipped":38,"model_v":1,"thr":0.62,"session":"wk-48fb065cda1684ea","c_us":{"acq":6395,"inf":98,"com":7266,"conn":3369459}}
+[C-ACQ] 5953 us (max 6395 us)
+[INF] seq=42 ligne=42 -> excellent (43 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 92 us (max 98 us)
+[COM] S3 : mesure non emise (classe inchangee)
+[C-COM] 2706 us (max 7266 us)
+[C-ACQ] 5953 us (max 6395 us)
+[INF] seq=43 ligne=43 -> excellent (43 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 92 us (max 98 us)
+[COM] S3 : mesure non emise (classe inchangee)
+[C-COM] 2731 us (max 7266 us)
+[C-ACQ] 5953 us (max 6395 us)
+[INF] seq=44 ligne=44 -> excellent (63 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 112 us (max 112 us)
+[COM] S3 : mesure non emise (classe inchangee)
+[C-COM] 2715 us (max 7266 us)
+[C-ACQ] 5953 us (max 6395 us)
+[INF] seq=45 ligne=45 -> excellent (43 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 92 us (max 112 us)
+[COM] S3 : mesure non emise (classe inchangee)
+[C-COM] 2657 us (max 7266 us)
+[C-ACQ] 5953 us (max 6395 us)
+[INF] seq=46 ligne=46 -> excellent (63 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 112 us (max 112 us)
+[COM] S3 : mesure non emise (classe inchangee)
+[C-COM] 2766 us (max 7266 us)
+[C-ACQ] 5953 us (max 6395 us)
+[INF] seq=47 ligne=47 -> excellent (63 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 112 us (max 112 us)
+[COM] S3 : mesure non emise (classe inchangee)
+[C-COM] 2721 us (max 7266 us)
+[STAT] {"online":true,"uptime_s":241,"heap":216288,"heap_min":208512,"stack_free":{"acq":2532,"inf":1660,"com":4668},"ticks":47,"dropped":0,"skipped":44,"model_v":1,"thr":0.62,"session":"wk-48fb065cda1684ea","c_us":{"acq":6395,"inf":112,"com":7266,"conn":3369459}}
+[C-ACQ] 5953 us (max 6395 us)
+[INF] seq=48 ligne=48 -> excellent (63 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 112 us (max 112 us)
+[COM] S3 : mesure non emise (classe inchangee)
+[C-COM] 2716 us (max 7266 us)
+[C-ACQ] 5951 us (max 6395 us)
+[INF] seq=49 ligne=49 -> excellent (43 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 92 us (max 112 us)
+[COM] S3 : mesure non emise (classe inchangee)
+[C-COM] 2698 us (max 7266 us)
+[C-ACQ] 5951 us (max 6395 us)
+[INF] seq=50 ligne=50 -> excellent (43 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 92 us (max 112 us)
+[COM] S3 : mesure non emise (classe inchangee)
+[C-COM] 2723 us (max 7266 us)
+[C-ACQ] 5951 us (max 6395 us)
+[INF] seq=51 ligne=51 -> excellent (63 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 112 us (max 112 us)
+[COM] S3 : mesure non emise (classe inchangee)
+[C-COM] 2767 us (max 7266 us)
+[C-ACQ] 5951 us (max 6395 us)
+[INF] seq=52 ligne=52 -> excellent (63 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 112 us (max 112 us)
+[COM] publie m2i2a/equipe07/edge/box01/inference (244 o)
+[C-COM] 7245 us (max 7266 us)
+[C-ACQ] 5951 us (max 6395 us)
+[INF] seq=53 ligne=53 -> excellent (63 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 112 us (max 112 us)
+[COM] S3 : mesure non emise (classe inchangee)
+[C-COM] 2733 us (max 7266 us)
+[STAT] {"online":true,"uptime_s":271,"heap":216288,"heap_min":208512,"stack_free":{"acq":2532,"inf":1660,"com":4668},"ticks":53,"dropped":0,"skipped":49,"model_v":1,"thr":0.62,"session":"wk-48fb065cda1684ea","c_us":{"acq":6395,"inf":112,"com":7266,"conn":3369459}}
+[C-ACQ] 5951 us (max 6395 us)
+[INF] seq=54 ligne=54 -> excellent (63 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 111 us (max 112 us)
+[COM] S3 : mesure non emise (classe inchangee)
+[C-COM] 2728 us (max 7266 us)
+[C-ACQ] 5951 us (max 6395 us)
+[INF] seq=55 ligne=55 -> excellent (43 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 92 us (max 112 us)
+[COM] S3 : mesure non emise (classe inchangee)
+[C-COM] 2741 us (max 7266 us)
+[C-ACQ] 5951 us (max 6395 us)
+[INF] seq=56 ligne=56 -> excellent (62 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 111 us (max 112 us)
+[COM] S3 : mesure non emise (classe inchangee)
+[C-COM] 2731 us (max 7266 us)
+[C-ACQ] 5951 us (max 6395 us)
+[INF] seq=57 ligne=57 -> excellent (63 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 112 us (max 112 us)
+[COM] S3 : mesure non emise (classe inchangee)
+[C-COM] 2748 us (max 7266 us)
+[C-ACQ] 5951 us (max 6395 us)
+[INF] seq=58 ligne=58 -> excellent (63 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 111 us (max 112 us)
+[COM] S3 : mesure non emise (classe inchangee)
+[C-COM] 2752 us (max 7266 us)
+[C-ACQ] 5951 us (max 6395 us)
+[INF] seq=59 ligne=59 -> excellent (76 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 125 us (max 125 us)
+[COM] S3 : mesure non emise (classe inchangee)
+[C-COM] 2883 us (max 7266 us)
+[STAT] {"online":true,"uptime_s":301,"heap":216288,"heap_min":207028,"stack_free":{"acq":2532,"inf":1660,"com":4668},"ticks":59,"dropped":0,"skipped":55,"model_v":1,"thr":0.62,"session":"wk-48fb065cda1684ea","c_us":{"acq":6395,"inf":125,"com":7266,"conn":3369459}}
+[C-ACQ] 5950 us (max 6395 us)
+[INF] seq=60 ligne=60 -> excellent (77 us) | DHT22 31.5 degC 75.0 %
+[C-INF] 125 us (max 125 us)
+[COM] S3 : mesure non emise (classe inchangee)
+[C-COM] 2898 us (max 7266 us)
