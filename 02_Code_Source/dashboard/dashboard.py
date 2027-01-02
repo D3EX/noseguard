@@ -56,7 +56,10 @@ header[data-testid="stHeader"],[data-testid="stSidebar"],[data-testid="stSidebar
 .mark{width:40px;height:40px;flex:none;line-height:0}
 .brand{font-size:17px;font-weight:600;color:var(--text);line-height:1.3}
 .sub,.muted{color:var(--muted);font-size:13px}
-.head{font-size:14px;font-weight:600;color:var(--text);margin-bottom:2px}
+.head{font-size:15px;font-weight:600;color:var(--text);line-height:1.35;letter-spacing:-.005em}
+.title{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.chip{width:36px;height:36px;border-radius:10px;flex:none;display:flex;align-items:center;justify-content:center;
+color:#14A89A;background:rgba(20,168,154,.13);border:1px solid rgba(20,168,154,.28)}
 .strip{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;padding:0}
 .cell{padding:20px;border-left:1px solid var(--line)}.cell:first-child{border-left:0}
 .val{font-size:28px;font-weight:600;line-height:36px;margin:6px 0 2px;color:var(--text)}
@@ -101,7 +104,7 @@ box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 22%,transparent)}
 .st-key-chart_classes,.dist{min-height:330px}
 .strip.cloud{grid-template-columns:repeat(4,1fr)}
 @media(max-width:800px){.cell.state{grid-column:1/-1;border-radius:9px 9px 0 0}}
-.st-key-chart_drift,.pair{min-height:252px}
+.st-key-chart_drift,.pair{min-height:254px}
 .scroll th{position:sticky;top:0;background:var(--card)}
 .empty{padding:32px 0;text-align:center}
 @media(max-width:800px){.strip.cloud{grid-template-columns:1fr 1fr}}
@@ -174,9 +177,31 @@ def sensor_table(series):
         body += (f'<tr><td><b>{name}</b></td><td class="muted">{GASES[name][0]}</td>'
                  f'<td style="width:34%">{line}</td><td class="num">{v[-1]:.0f}</td>'
                  f'<td class="num">{v[-1] - v[0]:+.0f}</td><td class="num muted">{low:.0f} à {high:.0f}</td></tr>')
-    return ('<div class="card"><div class="head">Capteurs de gaz</div><div class="scroll"><table>'
+    title = heading("Capteurs de gaz", f"{len(SENSORS)} capteurs MQ, sur {len(series)} mesures")
+    return (f'<div class="card">{title}<div class="scroll"><table>'
             '<tr><th>Capteur</th><th>Gaz visé</th><th>Tendance</th><th class="num">Valeur</th>'
             f'<th class="num">Variation</th><th class="num">Plage</th></tr>{body}</table></div></div>')
+
+
+TITLE_ICONS = {
+    "Évolution de la fraîcheur": "M3 17l6-6 4 4 8-8M15 7h6v6",
+    "Répartition des classes": "M5 21V10M12 21V3M19 21v-7",
+    "Capteurs de gaz": "M3 8h10a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7",
+    "Confiance du Fog": "M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5",
+    "Inférence ESP32": "M7 7h10v10H7zM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4",
+    "Température": "M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0zM12 9v8",
+    "Humidité": "M12 3c3.5 4.5 6 7.7 6 11a6 6 0 0 1-12 0c0-3.3 2.5-6.5 6-11z",
+    "Indice de dérive": "M3 12h4l3-8 4 16 3-8h4",
+    "Dernières mesures": "M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z",
+    "Journal de dérive": "M6 3h12v18H6zM9 8h6M9 12h6M9 16h4"}
+
+
+def heading(title, hint=""):
+    """Titre de carte : pictogramme dans une pastille, titre et sous-titre."""
+    icon = ('<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" '
+            f'stroke-linecap="round" stroke-linejoin="round"><path d="{TITLE_ICONS[title]}"/></svg>')
+    sub = f'<div class="muted">{hint}</div>' if hint else ""
+    return f'<div class="title"><div class="chip">{icon}</div><div><div class="head">{title}</div>{sub}</div></div>'
 
 
 def panel(key, title, hint, chart, height=220):
@@ -186,7 +211,7 @@ def panel(key, title, hint, chart, height=220):
                              domainColor=THEME["line"], tickColor=THEME["line"])
              .configure_legend(labelColor=THEME["text"], orient="top", title=None))
     with st.container(key=f"chart_{key}"):
-        render(f'<div class="head">{title}</div><div class="muted">{hint}</div>')
+        render(heading(title, hint))
         st.altair_chart(chart, width="stretch", theme=None)
 
 
@@ -244,8 +269,7 @@ def history(rows):
               tooltip=["n", "source", "classe"]))
     with right:
         counts = {k: sum(r[3] == k for r in rows) for k in range(4)}
-        render(f'<div class="card dist"><div class="head">Répartition des classes</div>'
-               f'<div class="muted">Sur {len(rows)} mesures</div>{bars(counts)}</div>')
+        render(f'<div class="card dist">{heading("Répartition des classes", f"Sur {len(rows)} mesures")}{bars(counts)}</div>')
     render(sensor_table(df.mq.tolist()))
 
     def curve(column, color):
@@ -337,7 +361,7 @@ def card(title, hint, columns, rows, empty):
         body = f'<div class="scroll"><table><tr>{th}</tr>{tr}</table></div>'
     else:
         body = f'<div class="empty muted">{empty}</div>'
-    return f'<div class="card"><div class="head">{title}</div><div class="muted">{hint}</div>{body}</div>'
+    return f'<div class="card">{heading(title, hint)}{body}</div>'
 
 
 def cloud_view():
@@ -369,8 +393,8 @@ def cloud_view():
 
     left, right = st.columns([1, 1])
     with left:
-        render(f'<div class="card pair"><div class="head">Répartition des classes</div>'
-               f'<div class="muted">Décisions du Fog, sur {sum(counts.values())} mesures</div>{bars(counts)}</div>')
+        title = heading("Répartition des classes", f"Décisions du Fog, sur {sum(counts.values())} mesures")
+        render(f'<div class="card pair">{title}{bars(counts)}</div>')
     with right:
         limit = limits.get("indice_derive", 1.0)
         if drift:
@@ -386,7 +410,7 @@ def cloud_view():
                 color=COLORS[3], strokeDash=[6, 4]).encode(y="seuil:Q")
             panel("drift", "Indice de dérive", f"Seuil d'alerte : {limit:g}", line + rule + points, height=160)
         else:
-            render('<div class="card pair"><div class="head">Indice de dérive</div>'
+            render(f'<div class="card pair">{heading("Indice de dérive")}'
                    '<div class="empty muted">Aucune dérive détectée.</div></div>')
 
     rows = []
