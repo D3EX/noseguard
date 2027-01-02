@@ -154,7 +154,7 @@ Pour observer le broker public : `docker run --rm eclipse-mosquitto:2 mosquitto_
 cd 02_Code_Source/cloud
 python register_model.py                          # enregistre model_fog.joblib comme version N
 python retrain.py --check                         # critère de ré-entraînement (--run pour ré-entraîner)
-uvicorn cloud:app --host 0.0.0.0 --port 8000      # documentation : http://localhost:8000/docs
+uvicorn cloud:app --host 127.0.0.1 --port 8000      # documentation : http://localhost:8000/docs
 
 cd ../dashboard
 streamlit run dashboard.py                        # http://localhost:8501
