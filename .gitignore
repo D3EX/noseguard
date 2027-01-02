@@ -16,3 +16,10 @@ data/raw/
 # mosquitto runtime
 02_Code_Source/fog/mosquitto/data/
 02_Code_Source/fog/mosquitto/log/
+
+*.db
+*.db-wal
+*.db-shm
+02_Code_Source/fog/mosquitto/config/certs/
+02_Code_Source/cloud/models/
+02_Code_Source/fog/model_fog_cloud.joblib
