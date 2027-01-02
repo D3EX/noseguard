@@ -1,11 +1,22 @@
-pandas==2.2.*
-numpy==1.26.*
-scikit-learn==1.5.*
-xgboost==2.1.*
-micromlgen==1.1.*
-paho-mqtt==2.1.*
-fastapi==0.115.*
-uvicorn==0.30.*
-streamlit==1.38.*
-joblib==1.4.*
-requests==2.32.*
+# NoseGuard : dependances reellement importees par le code (verifie par analyse des imports de 02_Code_Source).
+# Installation : python -m venv .venv ; .venv\Scripts\activate (Windows) ; pip install -r requirements.txt
+# Teste sous Python 3.13. Les versions exactes d'un rendu peuvent etre figees avec : pip freeze > requirements-lock.txt
+
+# --- IA : entrainement, evaluation, export en C ---
+pandas>=2.2
+numpy>=1.26
+# Le modele du Fog (model_fog.joblib) a ete enregistre avec scikit-learn 1.8.x : garder la meme version
+scikit-learn==1.8.*
+joblib>=1.4
+matplotlib>=3.8
+micromlgen>=1.1
+
+# --- Communication, Fog et Cloud ---
+paho-mqtt>=2.0,<3          # le code utilise paho.mqtt.client.CallbackAPIVersion (paho 2.x)
+requests>=2.31
+fastapi>=0.110
+uvicorn>=0.29
+streamlit>=1.38
+
+# Non necessaires au code actuel (presents dans l'ancienne liste) : xgboost (le gradient boosting vient de scikit-learn).
+# Facultatif : jupyter (pour executer 04_Donnees/preparation_d2.ipynb).
